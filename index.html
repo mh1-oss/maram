@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لخاطر عيون مرام 🐾</title>
+    <style>
+        :root {
+            --bg-color: #f2edf0;
+            --text-main: #3d3433;
+            --accent-pink: #d98880;
+            --card-bg: rgba(255, 255, 255, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 2.5rem 1.8rem;
+            max-width: 440px;
+            width: 92%;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        h1 {
+            font-size: 1.45rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        h1 span {
+            color: var(--accent-pink);
+            font-weight: 600;
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: #8a7b7a;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .cat-image-container {
+            width: 100%;
+            height: 260px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: #eae3e6;
+            margin-bottom: 1.5rem;
+        }
+
+        .cat-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .message-box {
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            padding: 0 5px;
+        }
+
+        .message {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #4a3d3c;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            font-weight: 500;
+        }
+
+        .action-btn {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid rgba(217, 136, 128, 0.25);
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-pink);
+            box-shadow: 0 5px 15px rgba(217, 136, 128, 0.15);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ستايل العناصر المتساقطة الـ Minimal */
+        .falling-item {
+            position: absolute;
+            top: -20px;
+            pointer-events: none;
+            animation: fall linear infinite;
+            opacity: 0.35;
+        }
+
+        /* ستايل تأثير انفجار البوسات التفاعلي */
+        .kiss-particle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 24px;
+            animation: floatUpAndFade 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.35; }
+            90% { opacity: 0.35; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes floatUpAndFade {
+            0% {
+                transform: translate(0, 0) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(var(--scale)) rotate(var(--rotate));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="mainTitle">ما عاش الي يزعل <span>مرام</span> 🤍</h1>
+        <p class="progress-text" id="progressTitle">الرسالة ١ من ٤</p>
+
+        <div class="cat-image-container">
+            <img id="catImg" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=500&auto=format&fit=crop" alt="Cute Cat">
+        </div>
+
+        <div class="message-box">
+            <p class="message" id="moodMessage">مرام.. أدري الأيام من تصير ثكيلة والواهس يطفي، نحس بروحنا نريد بس نسكت ونبتعد.. بس وعيونج كل هالعالم بكفتة وزعلج بكفة ثانية، والله ما يهون علية أشوفج ضايجة ومكسور خاطرج. شوفي ه البزونة شون هادئة ومستكينة، وأتمنى هدوءها يمر لقلبج هسة ويمسح كل تعبج.</p>
+        </div>
+
+        <button class="action-btn" id="nextBtn" onclick="nextStep(event)">
+            <span>يا بعد روحي كملي..</span> 🐾
+        </button>
+    </div>
+
+    <script>
+        const storySteps = [
+            {
+                title: "ما عاش الي يزعل <span>مرام</span> 🤍",
+                progress: "الرسالة ١ من ٤",
+                message: "مرام.. أدري الأيام من تصير ثكيلة والواهس يطفي، نحس بروحنا نريد بس نسكت ونبتعد.. بس وعيونج كل هالعالم بكفتة وزعلج بكفة ثانية، والله ما يهون علية أشوفج ضايجة ومكسور خاطرج. شوفي ه البزونة شون هادئة ومستكينة، وأتمنى هدوءها يمر لقلبج هسة ويمسح كل تعبج.",
+                image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=500&auto=format&fit=crop",
+                btnText: "يا بعد روحي كملي.."
+            },
+            {
+                title: "يا بعد هالعين.. 🌸",
+                progress: "الرسالة ٢ من ٤",
+                message: "الدنيا كلها من أولها لآخرها ما تسوى تاخذ ضحكتج أو تذبل عيونج اللطيفة. أتمنيت لو يمي باقة ورد هسة، أو أكدر ألم كل هالضيج والخنكة الي بداخلج وأمسحها بيدي، مثل ما ه البزازين تفرش الدفء والسكون وين ما تقعد وتنسينا تعب يوم كامل بنظرة وحدة بريئة.",
+                image: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?q=80&w=500&auto=format&fit=crop",
+                btnText: "وبعدين؟"
+            },
+            {
+                title: "تذكري دائماً.. ✨",
+                progress: "الرسالة ٣ من ٤",
+                message: "من تحسين روحج وحيدة أو الدنيا قاسية عليج، تذكري دائماً اكو قلب يحب ضحكتج ومستعد يسوي أي شي بس علمود يشوفج بخير. قهرج يطفي كلشي حلو هالدنيا، وسكوتج يوجعني قبل لا يوجعج.. لتخلين غيمة زعل عابرة تاخذج مني وتكسر خاطرج الغالي.",
+                image: "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?q=80&w=500&auto=format&fit=crop",
+                btnText: "آخر شي لقلبج.."
+            },
+            {
+                title: "ابتسمي هسة 🤍",
+                progress: "النهاية 🐾",
+                message: "وهسة، عوفي كل التفكير والتعب ورا ظهرج، أخذي نفس عميق.. وأريد منج بس ابتسامة صغيرة تنسيني ضيج هالأيام. ما دام اني يمج وبظهرج، كلشي راح يهون ويصير تمام، والأيام الجاية راح ترجع حلوة وأهدأ بمليون مرة بوجودج.. اتفقنا يا غالية؟",
+                image: "https://images.unsplash.com/photo-1519052537078-e6302a4968d4?q=80&w=500&auto=format&fit=crop", 
+                btnText: "ابتسمت 🤍"
+            }
+        ];
+
+        let currentStep = 0;
+
+        function nextStep(event) {
+            const imgEl = document.getElementById("catImg");
+            const msgEl = document.getElementById("moodMessage");
+            const titleEl = document.getElementById("mainTitle");
+            const progEl = document.getElementById("progressTitle");
+            const btnEl = document.getElementById("nextBtn");
+
+            // عند النقر على خطوة النهاية (ابتسمت 🤍)
+            if (currentStep === storySteps.length - 1) {
+                // إطلاق تأثير البوسات التفاعلي المبهج من مكان الضغط
+                createKissExplosion(event.clientX, event.clientY);
+
+                imgEl.style.opacity = 0;
+                setTimeout(() => {
+                    imgEl.src = "https://images.unsplash.com/photo-1495360010541-f48722b34f7d?q=80&w=500&auto=format&fit=crop";
+                    imgEl.style.transform = "scale(1.05)";
+                    imgEl.style.opacity = 1;
+                    
+                    btnEl.style.transform = "scale(0.95)";
+                    btnEl.style.opacity = "0.8";
+                    btnEl.innerHTML = "فدوة لهالضحكة 💋🐾";
+                    btnEl.disabled = true;
+                }, 400);
+                return;
+            }
+
+            currentStep++;
+            const data = storySteps[currentStep];
+
+            imgEl.style.opacity = 0;
+            msgEl.style.opacity = 0;
+            msgEl.style.transform = "translateY(3px)";
+
+            setTimeout(() => {
+                titleEl.innerHTML = data.title;
+                progEl.innerText = data.progress;
+                msgEl.innerText = data.message;
+                imgEl.src = data.image;
+                btnEl.querySelector('span').innerText = data.btnText;
+
+                imgEl.onload = () => { imgEl.style.opacity = 1; };
+                if(imgEl.complete) { imgEl.style.opacity = 1; }
+                
+                msgEl.style.opacity = 1;
+                msgEl.style.transform = "translateY(0)";
+            }, 400);
+        }
+
+        // دالة إنشاء تأثير انفجار البوسات والقلوب التفاعلي
+        function createKissExplosion(startX, startY) {
+            const kissAssets = ['💋', '💋', '❤️', '🤍', '🌸', '✨'];
+            const particleCount = 24; // عدد البوسات والرموز التي ستظهر
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('kiss-particle');
+                particle.innerText = kissAssets[Math.floor(Math.random() * kissAssets.length)];
+                
+                // تحديد موقع البداية من مكان ضغطة الماوس بالضبط
+                particle.style.left = startX + 'px';
+                particle.style.top = startY + 'px';
+
+                // حساب اتجاه عشوائي ومسافة متباعدة لكل بوسة (تأثير الانفجار)
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 150 + 100; // مدي الانتشار بالشاشة
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance - 50; // دفعها للأعلى قليلاً
+
+                // إرسال القيم المخصصة للـ CSS Animation
+                particle.style.setProperty('--x', `${x}px`);
+                particle.style.setProperty('--y', `${y}px`);
+                particle.style.setProperty('--scale', Math.random() * 0.8 + 0.8);
+                particle.style.setProperty('--rotate', `${Math.random() * 90 - 45}deg`);
+
+                // إضافة تأخير عشوائي بسيط لتبدو الحركة حيوية وطبيعية أكثر
+                particle.style.animationDelay = (Math.random() * 0.2) + 's';
+
+                document.body.appendChild(particle);
+
+                // تنظيف الصفحة وحذف العناصر بعد انتهاء الأنيميشن
+                setTimeout(() => {
+                    particle.remove();
+                }, 1500);
+            }
+        }
+
+        // تأثير تساقط رموز البزازين والقلوب المستمر بالخلفية
+        const elements = ['🐾', '🐱', '🤍', '✨'];
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            item.innerText = elements[Math.floor(Math.random() * elements.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.fontSize = (Math.random() * 6 + 14) + 'px';
+            const duration = Math.random() * 4 + 7;
+            item.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), duration * 1000);
+        }
+        setInterval(createFallingItem, 1000);
+    </script>
+</body>
+</html>
